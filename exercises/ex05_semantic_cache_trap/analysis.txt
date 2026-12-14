@@ -1,0 +1,10 @@
+Ngưỡng 0.85, không guard: 8 hit, 7 sai, false-hit rate 87.5%, hit rate 50.0%
+Ngưỡng 0.85, có entity guard: 1 hit, 0 sai, false-hit rate 0.0%, hit rate 6.2%
+Near-miss giống nhất 0.930, paraphrase giống nhất 0.924
+Trung bình near-miss: 0.898
+Trung bình paraphrase: 0.747
+
+Cặp lọt qua entity guard:
+  0.871  guard cho qua=True  Tôi muốn hủy đơn hàng  ||  Tôi không muốn hủy đơn hàng
+  0.862  guard cho qua=True  Giao hàng vào thứ hai được không?  ||  Giao hàng vào thứ ba được không?
+  0.875  guard cho qua=True  Áo này còn size M không?  ||  Áo này còn size L không?

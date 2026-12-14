@@ -13,7 +13,7 @@ Repo này gồm hai phần:
 .
 ├── finops_trace_tagging.py    # Gắn tag cho mỗi LLM call, phân bổ cost theo user / tenant / plan
 ├── model_cascade_pareto.py    # Cascade Haiku → Sonnet, quét ngưỡng confidence, chọn ngưỡng qua eval gate
-├── semantic_cache.py          # Semantic cache bằng embedding Gemini (cần API key)
+├── semantic_cache.py          # Semantic cache bằng embedding OpenAI (cần API key)
 ├── requirements.txt           # Thư viện cho code mẫu
 └── exercises/                 # 7 bài tập, xem exercises/README.md
 ```
@@ -35,17 +35,21 @@ pip install -r exercises/requirements.txt     # cho bài tập
 |---|---|---|
 | `finops_trace_tagging.py` | Gateway từ chối call thiếu tag bắt buộc (`user_id`, `feature`, `model`); báo cáo cost theo user, feature, plan | Không |
 | `model_cascade_pareto.py` | Quét ngưỡng cascade trên 1.000 ticket giả lập, so cost với resolution rate, chọn ngưỡng rẻ nhất vẫn qua eval gate | Không |
-| `semantic_cache.py` | Câu hỏi diễn đạt khác nhưng cùng ý được trả từ cache, không gọi LLM | Có (Gemini) |
+| `semantic_cache.py` | Câu hỏi diễn đạt khác nhưng cùng ý được trả từ cache, không gọi LLM | Có (OpenAI) |
 
 ```bash
 python finops_trace_tagging.py
 python model_cascade_pareto.py
 ```
 
-`semantic_cache.py` gọi Gemini API, nên cần đặt API key trước khi chạy:
+`semantic_cache.py` gọi OpenAI API. Tạo file `.env` ở thư mục gốc với dòng sau (tạo key tại
+https://platform.openai.com/api-keys), rồi chạy:
 
 ```bash
-export GEMINI_API_KEY="..."   # hướng dẫn tạo key: https://aistudio.google.com/docs/api-key
+OPENAI_API_KEY=...            # dòng này nằm trong file .env
+```
+
+```bash
 python semantic_cache.py
 ```
 

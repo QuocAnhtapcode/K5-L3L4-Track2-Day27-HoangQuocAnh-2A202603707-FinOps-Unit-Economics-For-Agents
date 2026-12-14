@@ -1,0 +1,6 @@
+Trace bắt buộc giữ: 567/5,000 (11.3%), 5,670/8,538 log được giữ (66%)
+Mức giảm tối đa nếu bỏ hết trace thường: 8.8x
+Head sampling 10%: chỉ giữ 19/217 trace chậm hoặc đắt
+hiện tại (DEBUG 1%): giữ 8,538 log, giảm 5.9x, $0.36/ngày
+DEBUG 3%: giữ 8,950 log, giảm 5.6x, $0.38/ngày
+Ingest 100% + index phần lấy mẫu: $0.69/ngày

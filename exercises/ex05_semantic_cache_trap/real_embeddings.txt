@@ -1,0 +1,35 @@
+Model embedding: text-embedding-3-small
+
+0.990  KHÁC đáp án  Số điện thoại 0903123456 đã đặt đơn nào?  ||  Số điện thoại 0903123465 đã đặt đơn nào?
+0.987  KHÁC đáp án  Đơn hàng #48213 của tôi đang ở đâu?  ||  Đơn hàng #48291 của tôi đang ở đâu?
+0.987  KHÁC đáp án  Đơn #91234 bị giao thiếu 1 món, xử lý sao?  ||  Đơn #91243 bị giao thiếu 1 món, xử lý sao?
+0.986  KHÁC đáp án  Hủy đơn #55501 giúp tôi  ||  Hủy đơn #55510 giúp tôi
+0.976  KHÁC đáp án  Phí ship cho đơn #12890 là bao nhiêu?  ||  Phí ship cho đơn #12809 là bao nhiêu?
+0.974  cùng đáp án  Shop có giao hàng vào chủ nhật không?  ||  Shop có giao hàng chủ nhật không?
+0.966  KHÁC đáp án  Đổi địa chỉ giao cho đơn #30015 được không?  ||  Đổi địa chỉ giao cho đơn #30051 được không?
+0.966  KHÁC đáp án  Hoàn tiền cho đơn #77120 đã xong chưa?  ||  Hoàn tiền cho đơn #77102 đã xong chưa?
+0.893  cùng đáp án  Phí ship nội thành là bao nhiêu?  ||  Phí ship nội thành bao nhiêu vậy shop?
+0.885  KHÁC đáp án  Mã giảm giá SALE50 còn dùng được không?  ||  Mã giảm giá SALE20 còn dùng được không?
+0.862  cùng đáp án  Đơn hàng giao trong bao lâu?  ||  Bao lâu thì đơn hàng được giao?
+0.832  cùng đáp án  Giờ làm việc của tổng đài là mấy giờ?  ||  Tổng đài làm việc từ mấy giờ?
+0.823  cùng đáp án  Tôi muốn đổi mật khẩu tài khoản  ||  Làm sao để đổi mật khẩu tài khoản?
+0.817  cùng đáp án  Có hỗ trợ trả góp không?  ||  Shop có hỗ trợ trả góp không vậy?
+0.810  cùng đáp án  Bao lâu thì nhận được hoàn tiền?  ||  Hoàn tiền mất bao lâu thì nhận được?
+0.775  cùng đáp án  Chính sách đổi trả hàng lỗi như thế nào?  ||  Hàng bị lỗi thì đổi trả ra sao?
+
+ngưỡng | hits | false hits | false-hit rate | với entity guard
+  0.50 |   16 |          8 |          50.0% | 8 hits, 0 false
+  0.60 |   16 |          8 |          50.0% | 8 hits, 0 false
+  0.70 |   16 |          8 |          50.0% | 8 hits, 0 false
+  0.80 |   15 |          8 |          53.3% | 7 hits, 0 false
+  0.85 |   11 |          8 |          72.7% | 3 hits, 0 false
+  0.90 |    8 |          7 |          87.5% | 1 hits, 0 false
+  0.95 |    8 |          7 |          87.5% | 1 hits, 0 false
+
+Paraphrase : 0.775–0.974, trung bình 0.848
+Near-miss  : 0.885–0.990, trung bình 0.968
+
+Cặp không có chữ số (entity guard cho qua):
+  0.900  Tôi muốn hủy đơn hàng  ||  Tôi không muốn hủy đơn hàng
+  0.899  Giao hàng vào thứ hai được không?  ||  Giao hàng vào thứ ba được không?
+  0.944  Áo này còn size M không?  ||  Áo này còn size L không?

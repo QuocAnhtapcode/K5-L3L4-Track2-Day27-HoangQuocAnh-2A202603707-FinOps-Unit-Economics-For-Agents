@@ -1,18 +1,25 @@
 import os
+import sys
 import time
-import numpy as np
-from google import genai
+from pathlib import Path
 
-# Khởi tạo client (cần thiết lập biến môi trường GEMINI_API_KEY)
-client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+import numpy as np
+from dotenv import load_dotenv
+from openai import OpenAI
+
+# Đọc OPENAI_API_KEY từ file .env cạnh script (file này đã nằm trong .gitignore)
+load_dotenv(Path(__file__).resolve().parent / ".env", encoding="utf-8-sig")
+if not os.environ.get("OPENAI_API_KEY"):
+    sys.exit("Chưa có OPENAI_API_KEY: hãy dán key vào file .env ở thư mục gốc.")
+
+EMBED_MODEL = os.environ.get("OPENAI_EMBED_MODEL") or "text-embedding-3-small"
+CHAT_MODEL = os.environ.get("OPENAI_CHAT_MODEL") or "gpt-6-luna"
+client = OpenAI()
 
 def get_embedding(text: str) -> np.ndarray:
     """Chuyển đổi câu hỏi thành vector số học."""
-    response = client.models.embed_content(
-        model="gemini-embedding-001",
-        contents=text,
-    )
-    return np.array(response.embeddings[0].values)
+    response = client.embeddings.create(model=EMBED_MODEL, input=text)
+    return np.array(response.data[0].embedding)
 
 def cosine_similarity(vec_a: np.ndarray, vec_b: np.ndarray) -> float:
     """Tính độ tương đồng Cosine giữa 2 vector (giá trị từ -1 đến 1)."""
@@ -53,14 +60,18 @@ def call_llm_agent(query: str) -> str:
         "Bạn là nhân viên CSKH. Chính sách: Hàng lỗi được đổi mới 1-1 miễn phí "
         "trong vòng 7 ngày, phí vận chuyển do shop chịu. Trả lời ngắn gọn."
     )
-    response = client.models.generate_content(
-        model="gemini-3.5-flash",
-        contents=f"{system_prompt}\n\nKhách hỏi: {query}",
+    response = client.responses.create(
+        model=CHAT_MODEL,
+        instructions=system_prompt,
+        input=f"Khách hỏi: {query}",
     )
-    return response.text.strip()
+    return response.output_text.strip()
 
 # --- CHẠY THỬ NGHIỆM ---
-cache = SemanticCache(threshold=0.85)
+# Ngưỡng phụ thuộc model embedding. Với text-embedding-3-small, cặp cùng ý trong demo đạt 0.637,
+# câu khác ý đạt 0.600. 0.62 chỉ hợp với 3 câu demo này, KHÔNG an toàn cho production:
+# câu chỉ khác mã đơn đạt tới 0.99 (xem exercises/ex05_semantic_cache_trap/real_embeddings.txt).
+cache = SemanticCache(threshold=0.62)
 
 queries = [
     "Shop ơi, hàng giao bị lỗi thì tôi có được đổi mới không và mất phí không?",

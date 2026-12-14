@@ -1,0 +1,6 @@
+Không cache : $0.02140/request
+Hit rate 0%: $0.02540/request (+18.7% so với không cache)
+Hit rate 20%: $0.02156/request (+0.7% so với không cache)
+Hit rate 80%: $0.01004/request (-53.1% so với không cache)
+
+Cơ cấu cost ở hit 80%: output 50%, prefix 46%, suffix 4%
